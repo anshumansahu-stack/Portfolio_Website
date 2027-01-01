@@ -52,12 +52,12 @@ export default function ExperienceSection() {
                   <p className="mt-1 text-sm text-slate-400">
                     {role.organization}
                     {role.location ? (
-                      <span className="text-slate-500"> · {role.location}</span>
+                      <span className="text-slate-300"> · {role.location}</span>
                     ) : null}
                   </p>
                 </div>
                 <div className="text-right">
-                  <p className="font-mono text-xs text-slate-500">
+                  <p className="font-mono text-xs text-slate-300">
                     {role.period}
                   </p>
                   <p className="mt-1 inline-block rounded-full border border-emerald-500/40 px-2.5 py-0.5 font-mono text-[10px] text-accent-emerald">
@@ -70,7 +70,7 @@ export default function ExperienceSection() {
                 {role.highlights.map((point) => (
                   <li
                     key={point}
-                    className="flex items-start gap-2 text-sm leading-relaxed text-slate-300"
+                    className="flex items-start gap-2 text-sm leading-relaxed text-slate-200"
                   >
                     <span
                       aria-hidden="true"
@@ -86,7 +86,7 @@ export default function ExperienceSection() {
 
         {/* ── §4.2 Right Column — Categorized Engineering Stack ── */}
         <div className="flex flex-col gap-4 lg:col-span-5">
-          <p className="inline-flex items-center gap-2 font-mono text-xs text-slate-500">
+          <p className="inline-flex items-center gap-2 font-mono text-xs text-slate-300">
             <Terminal className="h-4 w-4 text-accent-emerald" aria-hidden="true" />
             // categorized engineering stack
           </p>

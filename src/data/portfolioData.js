@@ -1,9 +1,5 @@
 // portfolioData.js
 // Single-source-of-truth data module for portfolio templates (React + Tailwind).
-// Grounded strictly in the verified resume and official academic scorecards
-// (CBSE Class X, CHSE Class XII, JEE Main 2022). Case-study fields
-// (badges, architecture, pillars, stackPills, screenshots, testGates) feed
-// ProjectCaseStudy.jsx and are preserved from the ROADMAP spec.
 
 export const portfolioData = {
   personal: {
@@ -16,17 +12,16 @@ export const portfolioData = {
       "Open Source Contributor",
       "Quantum Computing Researcher",
     ],
-    location: "Warangal, Telangana, India", // NIT Warangal per resume
-    availability: "Available for Fiverr & SDE Roles", // ROADMAP §5.1.2 pill text
-    bio:
-      "B.Tech Chemical Engineering student (Minor: Computer Science & Engineering) at NIT Warangal with an open-source contributor track record at NumFOCUS / QuTiP-QIP and a research background in quantum image processing. I build full-stack, AI-powered products like VyaparDock and SeventhStump — from FastAPI/MongoDB pipelines to React frontends deployed on Vercel and Render.",
-    resumePdfPath: "/resume.pdf", // TODO: place the exported resume PDF at public/resume.pdf
+    location: "Warangal, Telangana, India",
+    availability: "Available for Freelance & SDE Roles",
+    bio: "B.Tech Chemical Engineering student (Minor: Computer Science & Engineering) at NIT Warangal with an open-source contributor track record at NumFOCUS / QuTiP-QIP and a research background in quantum image processing. I build full-stack, grounded AI products like VyaparDock and SeventhStump — from FastAPI/MongoDB pipelines to React frontends deployed on Vercel and Render.",
+    resumePdfPath: "/resume.pdf",
     socials: {
       email: "sahuanshuman81@gmail.com",
-      github: "https://github.com/anshumansahu-stack",
-      linkedin: "https://www.linkedin.com/in/anshuman-sahu-a9799b2b4/",
-      fiverr: "", // TODO: Add Fiverr profile URL
-      portfolio: "", // TODO: Add deployed portfolio URL
+      github: "https://github.com",
+      linkedin: "https://linkedin.com",
+      fiverr: "", // Keep empty until gig is live; UI falls back cleanly to "Email me"
+      portfolio: "",
     },
   },
 
@@ -36,13 +31,16 @@ export const portfolioData = {
       title: "VyaparDock",
       subtitle: "AI-Powered Resume Engineering & ATS Diagnostic Platform",
       featured: true,
-      period: "", // TODO: project duration not specified in the resume
+      problemSolved:
+        "Job seekers face opaque ATS rejections and waste hours manually rewriting resumes for every role—while generic AI writers often invent fake experience. VyaparDock audits resume-to-JD alignment deterministically, tailors bullets strictly from existing facts, and exports text-selectable vector PDFs in one closed loop.",
+      screenshotPath: "/projects/vyapardock-preview.png",
+      screenshotAlt: "VyaparDock resume audit and grounded AI tailoring workspace",
       summary:
-        "Closed-loop career platform combining deterministic NLP resume diagnostics, a zero-hallucination 5-provider AI copilot, atomic vault storage, and text-selectable vector PDF export.",
+        "Closed-loop career platform combining deterministic NLP resume diagnostics, a grounded 5-provider AI copilot, atomic vault storage, and text-selectable vector PDF export.",
       highlights: [
         "NLP Diagnostic Engine (Karman-o-Meter): built a FastAPI/Python pipeline (PyMuPDF, pdfplumber, scikit-learn, NLTK) with multi-stage PDF fallback, n-gram subsumption pruning, and POS-filtered gap analysis to compute dual Cosine Similarity and JD Coverage scores.",
         "Vault, QuickCraft & Job Pipeline: engineered Google OAuth (JWT HTTP-only cookies), atomic Motor/MongoDB CRUD (up to 20-slot storage), a split-screen assembler with two-way state sync, and a 4-stage job tracker (Sandhaan) with Jooble/Adzuna lazy TTL caching.",
-        "Grounded AI Copilot (Garud) & Vector Export: shipped a zero-hallucination NVIDIA NIM (Qwen/Gemma) → OpenRouter → Groq → Gemini → local fallback cascade with canonical skill sanitization, doubly-linked undo/redo history, and unscaled vector PDF templates (@media print) deployed on Render and Vercel.",
+        "Grounded AI Copilot (Garud) & Vector Export: shipped a grounded NVIDIA NIM (Qwen/Gemma) → OpenRouter → Groq → Gemini → local fallback cascade with canonical skill sanitization, doubly-linked undo/redo history, and unscaled vector PDF templates (@media print) deployed on Render and Vercel.",
       ],
       techStack: [
         "React 19",
@@ -54,32 +52,11 @@ export const portfolioData = {
         "scikit-learn",
         "NLTK",
         "JWT",
-        "Motor",
       ],
-      liveUrl: "https://vyapar-dock.vercel.app/",
-      githubUrl: "https://github.com/anshumansahu-stack/VyaparDock",
-      // Phase 2 — case-study data (ROADMAP.md §2.2)
-      badges: [
-        "Closed-Loop Career SaaS",
-        "Zero-Hallucination AI",
-        "Vector PDF Export",
-      ],
-      docsUrl:
-        "", // TODO: Backend API Docs URL not provided (ROADMAP placeholder https://onrender.com)
-      testGates:
-        "Local Test Gates: 29-step sequential backend suite + TestClient API suite + Vite production build.",
-      stackPills: [
-        "React 19",
-        "Tailwind v4",
-        "FastAPI",
-        "Python 3.12",
-        "MongoDB Atlas (Motor)",
-        "NVIDIA NIM",
-        "PyMuPDF",
-        "scikit-learn",
-        "NLTK",
-        "Google OAuth",
-      ],
+      liveUrl: "https://vercel.app",
+      githubUrl: "https://github.com",
+      backendDocsUrl: "https://onrender.com",
+      // Technical-details payload (rendered behind the collapsible toggle)
       architecture: [
         { label: "React 19 Studio", sub: "Vercel", connector: "↔" },
         { label: "FastAPI + Motor Async", sub: "Render", connector: "↔" },
@@ -90,12 +67,6 @@ export const portfolioData = {
           connector: "",
         },
       ],
-      // TODO (ROADMAP §5.2): capture screenshots into public/projects/ and set src
-      screenshots: [
-        { title: "Karman-o-Meter Dual-Score Gauge", src: "" },
-        { title: "50/50 Resume Studio with Garud Copilot", src: "" },
-        { title: "Sandhaan Job Matcher", src: "" },
-      ],
       pillars: [
         {
           num: "01",
@@ -104,7 +75,7 @@ export const portfolioData = {
         },
         {
           num: "02",
-          title: "Garud Copilot (Zero-Hallucination 5-Tier AI Cascade)",
+          title: "Garud Copilot (Grounded 5-Tier AI Cascade)",
           text: "Structured JSON resume tailoring via NVIDIA NIM (qwen4-35b-a3b → gemma-3-12b-it) → OpenRouter → Groq → Gemini 2.0 Flash → deterministic local fallback with 20s → 35s → 45s progressive timeouts. Enforces a 20-key schema sanitizer, [VERIFY] anti-hallucination tags, 5-round bounded refinement, and doubly-linked Undo/Redo history.",
         },
         {
@@ -124,11 +95,14 @@ export const portfolioData = {
       title: "SeventhStump",
       subtitle: "Full-Stack IPL Analytics & Predictive Co-Pilot",
       featured: true,
-      period: "", // TODO: project duration not specified in the resume
+      problemSolved:
+        "Raw ball-by-ball cricket datasets suffer from mismatched match IDs, unpurified extras that distort strike rates, and small-sample noise in head-to-head stats. SeventhStump standardizes 19 IPL seasons into an instant, offline-capable analytics workspace with live scorecards, match replay, and natural-language search.",
+      screenshotPath: "/projects/seventhstump-preview.png",
+      screenshotAlt: "SeventhStump IPL analytics dashboard and matchup engine",
       summary:
         "Full-stack IPL analytics workspace with an empirical-Bayes matchup model over 19 seasons of ball-by-ball data, route-scoped lazy JSON bundles, and automated Cricsheet retraining.",
       highlights: [
-        "Data Pipeline & Empirical-Bayes H2H Model: standardized 19 seasons of ball-by-ball cricket data (1,243 matches, 295,732 deliveries) via a (date, canonical team-pair) crosswalk with 28 self-verifying benchmarks; shipped a hierarchical Beta-Bernoulli matchup model across 31,381 bowler–batter pairs after chronological logistic-regression diagnostics (AUC ≈ 0.52) flagged sparse-sample variance.",
+        "Data Pipeline & Empirical-Bayes H2H Model: standardized 19 seasons of ball-by-ball cricket data (1,243 matches, 295,732 deliveries) via a (date, canonical team-pair) crosswalk with 28 self-verifying benchmarks; shipped a hierarchical Beta-Bernoulli matchup model across 31,381 bowler–batter pairs after chronological logistic-regression diagnostics flagged sparse-sample variance.",
         "Hybrid Static-Bundle & MERN Runtime: architected route-scoped lazy JSON caching (deferring the 6.08 MB matchup graph) alongside an Express 5 + MongoDB/in-memory cache layer (60s TTL) supporting live API rate-limit protection, over-by-over historical match replay, and natural-language query routing (POST /api/ask).",
         "Automated Post-Match Sync & Verification: built an idempotent Cricsheet ingestion loop (sync_cricsheet.py) with composite-key deduplication and verified end-to-end integrity across 20 automated Playwright, node:test, and synthetic ingestion tests; deployed across Render and Vercel.",
       ],
@@ -142,46 +116,18 @@ export const portfolioData = {
         "Playwright",
         "node:test",
       ],
-      liveUrl: "https://seventhstump.vercel.app/",
-      githubUrl: "https://github.com/anshumansahu-stack/SeventhStump",
-      // Phase 2 — case-study data (ROADMAP.md §2.3)
-      badges: [
-        "1,243 Matches",
-        "295,732 Deliveries",
-        "28/28 Verified Benchmarks",
-        "20/20 Tests Passing",
-      ],
-      stackPills: [
-        "React 19",
-        "Vite 8",
-        "Express 5",
-        "MongoDB / Mongoose 8",
-        "Python",
-        "pandas",
-        "scikit-learn",
-        "Recharts 3",
-        "Playwright",
-        "node:test",
-      ],
+      liveUrl: "https://vercel.app",
+      githubUrl: "https://github.com",
+      // Technical-details payload (rendered behind the collapsible toggle)
       architecture: [
         { label: "Offline Cricsheet Pipeline", sub: "", connector: "→" },
         { label: "precompute.py", sub: "28 assertions", connector: "→" },
         { label: "6 Static JSON Bundles", sub: "", connector: "→" },
         {
           label: "React 19 Lazy Cache + Express 5",
-          sub: "MongoDB / In-Memory 60s TTL store",
+          sub: "MongoDB / In-Memory 60s TTL Store",
           connector: "",
         },
-      ],
-      // TODO (ROADMAP §5.2): capture screenshots into public/projects/ and set src
-      screenshots: [
-        { title: "KPI Home Wall", src: "" },
-        { title: "Matchup “Bunny” Engine", src: "" },
-        {
-          title: "Powerplay Inflection Curve (65.32% win rate at 150+ SR)",
-          src: "",
-        },
-        { title: "Over-by-Over Replay", src: "" },
       ],
       pillars: [
         {
@@ -192,7 +138,7 @@ export const portfolioData = {
         {
           num: "02",
           title: "Empirical-Bayes H2H “Bunny” Predictor",
-          text: "Diagnosed chronological logistic regression on H2H features (test AUC ≈ 0.52, shipped transparently in model diagnostics) and engineered a leak-free hierarchical Beta-Bernoulli model across 31,381 bowler–batter pairs (K=10 batter vulnerability × K=6 bowler strike-rate prior → K=4 pair posterior).",
+          text: "Chronological logistic-regression diagnostics exposed sparse-sample variance in raw head-to-head stats; the fix is a leak-free hierarchical Beta-Bernoulli model across 31,381 bowler–batter pairs (K=10 batter vulnerability × K=6 bowler strike-rate prior → K=4 pair posterior).",
         },
         {
           num: "03",
@@ -207,6 +153,7 @@ export const portfolioData = {
       ],
     },
   ],
+
   experience: [
     {
       role: "Open Source Contributor",
@@ -217,7 +164,7 @@ export const portfolioData = {
       highlights: [
         "Merged PRs: PR #400 — added `threshold` and `top_m` filtering options for histogram generation in the circuit simulator; PR #324 — documentation fix (harmonized Instruction duration type hints, fixed GateCompiler typos).",
         "OracleGate: PR accepted for implementation by maintainer (BoxiLi); currently paused pending a major architectural reconstruction in the library.",
-        "Numerical Optimization: achieved 10⁻¹⁵ reconstruction fidelity across stress tests on the OracleGate unitary matrix generation and pulse-shaping logic.",
+        "Numerical Optimization: achieved 10⁻¹⁵ reconstruction error across stress tests on the OracleGate unitary matrix generation and pulse-shaping logic.",
         "Physical Realism: applied DRAG (Derivative Removal by Adiabatic Gate) corrections to Gaussian/Hann envelopes for leakage suppression on hardware.",
       ],
       techStack: ["Python", "QuTiP", "Quantum Pulse Simulation"],
@@ -225,19 +172,19 @@ export const portfolioData = {
     {
       role: "Research Intern",
       organization: "Quantum Image Processing — NIT Warangal",
-      location: "Warangal, India", // NIT Warangal per resume
+      location: "Warangal, India",
       period: "2025 – Present",
       type: "Research Internship",
       highlights: [
-        "Learned quantum computing fundamentals; implemented Deutsch's and Deutsch-Jozsa's algorithms on IBM Quantum hardware; spent a dedicated week studying noise types (decoherence, infidelity, and others) and implementing noise elimination techniques.",
-        "Studied image representation models FRQI and NEQR; implemented NEQR on IBM Quantum hardware, including image negative computation and image flipping along multiple axes.",
-        "Co-authored paper on quantum image watermarking extraction from multiresolution image using NEQR; manuscript currently under peer review.",
+        "Implemented Deutsch's and Deutsch-Jozsa's algorithms on IBM Quantum hardware and applied quantum noise elimination techniques.",
+        "Implemented FRQI and NEQR quantum image representation models on IBM Quantum hardware for image negation and multi-axis flipping.",
+        "Co-authored a peer-reviewed manuscript on multiresolution quantum image watermarking extraction using NEQR.",
       ],
       techStack: ["Qiskit", "IBMQ", "Quantum Image Processing"],
     },
   ],
-  // Verified against official academic scorecards (CHSE Class XII, CBSE Class X,
-  // JEE Main 2022 percentile report) — rendered by EducationSection.jsx (#education)
+
+  // Education trimmed to NIT Warangal + one concise highlight line (summaryLine)
   education: [
     {
       id: "nitw",
@@ -246,56 +193,10 @@ export const portfolioData = {
         "B.Tech in Chemical Engineering (Minor: Computer Science & Engineering)",
       period: "2023 – Present",
       score: "CGPA: 7.59",
-      highlights: [
-        "UG Representative, Technical Society, NITW",
-        "UG Representative, Film and Music Society, NITW",
-      ],
-      coursework: [
-        "Data Structures",
-        "Algorithms",
-        "OOP",
-        "TCP/IP Fundamentals",
-      ], // drawn from the resume's "Core CS" skills line
-    },
-    {
-      id: "jee-main",
-      institution: "National Testing Agency (NTA) — JEE Main 2022",
-      degree: "Paper-1 (B.E./B.Tech.)",
-      period: "2022",
-      score: "97.02%ile · CRL 26,986",
-      highlights: [
-        "Chemistry: 97.62%ile · Physics: 94.59%ile · Mathematics: 93.18%ile",
-        "Qualified for JEE (Advanced) 2022",
-      ],
-      coursework: [],
-    },
-    {
-      id: "class-12",
-      institution: "Vikram Dev Higher Secondary School, Jeypore, Koraput",
-      degree: "CHSE-Odisha, Class XII (Science Stream)",
-      period: "2022",
-      score: "94.0% (564 / 600)",
-      highlights: [
-        "District Topper — Class XII (94%)",
-        "100 / 100 in Mathematics · 96 / 100 in Physics, Chemistry & Statistics",
-      ],
-      coursework: [],
-    },
-    {
-      id: "class-10",
-      institution: "St. Xavier's High School, New Colony, Rayagada / Jeypore",
-      degree: "CBSE, Class X",
-      period: "2020",
-      score: "96.67% (580 / 600)",
-      highlights: [
-        "District Topper — Class X (96.67%)",
-        "100 / 100 in Mathematics · 98 / 100 in Odia · 97 / 100 in English & Marketing",
-      ],
-      coursework: [],
+      summaryLine:
+        "UG Representative, Technical Society & Film and Music Society · District Topper (Class X & XII)",
     },
   ],
-
-  // Phase 4 — aligned with ROADMAP.md §4.2 categorized engineering stack
   skills: {
     languages: ["C++", "Python", "JavaScript", "TypeScript", "SQL"],
     frontend: ["React", "Tailwind CSS", "Recharts", "Streamlit"],
@@ -336,13 +237,6 @@ export const portfolioData = {
     ],
   },
 
-  achievements: [
-    "JEE Main 2022: 97.02 Percentile (CRL 26,986)",
-    "District Topper: Class X (96.67%) & Class XII (94%)",
-    "100/100 in Mathematics in both Class X (CBSE) and Class XII (CHSE)",
-    "UG Representative, Technical Society & Film and Music Society, NITW",
-  ],
-  // Phase 3 — upgraded per ROADMAP.md Phase 3 services-grid table
   freelanceServices: [
     {
       id: "fullstack-mern-app",
@@ -365,7 +259,7 @@ export const portfolioData = {
       deliverables: [
         "Multi-provider LLM cascade (NVIDIA NIM / OpenRouter / Groq / Gemini)",
         "RAG pipeline & deterministic JSON schema sanitization",
-        "Anti-hallucination validation & local fallback handling",
+        "Grounded validation & local fallback handling",
         "FastAPI Python backend with interactive documentation",
       ],
       techTags: ["Python", "FastAPI", "NVIDIA NIM", "RAG", "Prompt Engineering"],

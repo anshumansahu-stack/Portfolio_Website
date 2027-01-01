@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, Copy, ExternalLink, FileDown } from "lucide-react";
+import { Check, Copy, ExternalLink, FileDown, Mail } from "lucide-react";
 import portfolioData from "../data/portfolioData.js";
 
 /**
  * HireSection — ROADMAP.md §5.1 (#hire)
  * Centered obsidian conversion card with emerald border glow, pulsing
  * availability pill, headline, and a three-action row:
- *  1. Primary   — Hire Me on Fiverr ↗ (portfolioData.personal.socials.fiverr)
+ *  1. Primary   — Hire Me on Fiverr ↗ (falls back to a clean "Email me"
+ *                 mailto action while socials.fiverr is empty)
  *  2. Secondary — Copy Email with instant "Copied!" toast feedback
  *  3. Tertiary  — Download Resume (PDF)
  */
@@ -68,24 +69,22 @@ export default function HireSection() {
               href={socials.fiverr}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-6 py-3 font-semibold text-slate-950 transition-colors hover:bg-emerald-400"
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-6 py-3 font-bold tracking-wide text-white transition-colors hover:bg-emerald-500"
             >
               Hire Me on Fiverr
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </a>
           ) : (
-            /* TODO (ROADMAP §5.2): set socials.fiverr — this renders as the
-               live primary button automatically once the URL is added. */
-            <button
-              type="button"
-              disabled
-              title="Fiverr link pending — see ROADMAP §5.2 checklist"
-              className="inline-flex cursor-not-allowed items-center gap-2 rounded-lg bg-emerald-500/40 px-6 py-3 font-semibold text-slate-950"
+            /* Fiverr gig not live yet — a clean, confident "Email me" mailto
+               action with the same high-contrast CTA styling. Upgrades
+               automatically to the Fiverr button once socials.fiverr is set. */
+            <a
+              href={`mailto:${socials.email}?subject=Full-stack%20project%20inquiry`}
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-6 py-3 font-bold tracking-wide text-white transition-colors hover:bg-emerald-500"
             >
-              Hire Me on Fiverr
-              <span className="font-mono text-[10px] font-normal">(link pending)</span>
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </button>
+              Email me
+              <Mail className="h-4 w-4" aria-hidden="true" />
+            </a>
           )}
 
           <button
@@ -116,7 +115,7 @@ export default function HireSection() {
           <a
             href={resumePdfPath}
             download
-            className="inline-flex items-center gap-2 text-sm text-slate-400 underline-offset-4 transition-colors hover:text-emerald-400 hover:underline"
+            className="inline-flex items-center gap-2 text-sm text-slate-300 underline-offset-4 transition-colors hover:text-emerald-400 hover:underline"
           >
             <FileDown className="h-4 w-4" aria-hidden="true" />
             Download Resume (PDF)

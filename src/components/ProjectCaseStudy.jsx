@@ -1,12 +1,6 @@
 import { useState } from "react";
 import SpotlightCard from "./SpotlightCard.jsx";
-import {
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-  FileText,
-  ImageOff,
-} from "lucide-react";
+import { ExternalLink, FileText, ImageOff } from "lucide-react";
 
 // lucide-react removed brand icons — inline GitHub mark instead.
 function GitHubMark(props) {
@@ -18,58 +12,48 @@ function GitHubMark(props) {
 }
 
 /**
- * ProjectCaseStudy — ROADMAP.md §2.2 / §2.3
- * Full-width dark glass case-study card rendered from a portfolioData.projects
- * entry: header + status badges + live CTAs, tabbed Visual Proof slot
- * (architecture diagram / screenshot carousel), 4-pillar engineering
- * breakdown, and a verification & stack footer.
+ * ProjectCaseStudy — client-first project card (ROADMAP.md §2.2 / §2.3).
+ *
+ *  1. Top    — title + subtitle, "Problem Solved" callout, Live App /
+ *              Backend API Docs / GitHub CTAs (URLs strictly from portfolioData).
+ *  2. Visual — ONE screenshot preview (project.screenshotPath) with a graceful
+ *              styled fallback frame until the asset is added (onError),
+ *              alongside key tech-stack pills.
+ *  3. Toggle — "Technical details ▾" (closed by default) revealing the system
+ *              architecture flow, 4-pillar engineering breakdown, and
+ *              engineering highlights & diagnostics.
  */
 
-const TABS = [
-  { id: "architecture", label: "System Architecture" },
-  { id: "screenshots", label: "Product Screenshots" },
-];
-
 export default function ProjectCaseStudy({ project }) {
-  const [activeTab, setActiveTab] = useState("architecture");
-  const [slide, setSlide] = useState(0);
-
-  const screenshots = project.screenshots ?? [];
-  const hasScreenshots = screenshots.length > 0;
-  const currentShot = hasScreenshots
-    ? screenshots[slide % screenshots.length]
-    : null;
-
-  const prevSlide = () =>
-    setSlide((s) => (s - 1 + screenshots.length) % screenshots.length);
-  const nextSlide = () => setSlide((s) => (s + 1) % screenshots.length);
+  const [imgError, setImgError] = useState(false);
+  const [techOpen, setTechOpen] = useState(false);
 
   return (
     <SpotlightCard
       as="article"
       className="rounded-2xl border border-slate-800 bg-[#111821]/90 p-6 lg:p-10"
     >
-      {/* 1. Header & Live Links (§2.2.1 / §2.3.1) */}
+      {/* 1. Header — title, Problem Solved callout, live CTAs */}
       <header>
         <h3 className="font-display text-2xl font-bold text-slate-50 lg:text-3xl">
           {project.title}
-          <span className="text-lg font-semibold text-slate-400 lg:text-xl">
+          <span className="text-lg font-semibold text-slate-300 lg:text-xl">
             {" "}
             — {project.subtitle}
           </span>
         </h3>
 
-        {/* Status badges (JetBrains Mono) */}
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Status badges">
-          {project.badges.map((badge) => (
-            <li
-              key={badge}
-              className="rounded-full border border-slate-700 px-3 py-1 font-mono text-[10px] text-slate-300 sm:text-xs"
-            >
-              {badge}
-            </li>
-          ))}
-        </ul>
+        {/* Problem Solved callout — client-first lead */}
+        {project.problemSolved ? (
+          <div className="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4 sm:p-5">
+            <p className="font-mono text-[11px] font-semibold tracking-widest text-emerald-300 uppercase">
+              Problem Solved
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-200">
+              {project.problemSolved}
+            </p>
+          </div>
+        ) : null}
 
         {/* Primary CTAs — URLs sourced strictly from portfolioData */}
         <div className="mt-5 flex flex-wrap items-center gap-3">
@@ -77,7 +61,7 @@ export default function ProjectCaseStudy({ project }) {
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400 transition-colors hover:border-emerald-400 hover:bg-emerald-500/20"
+            className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-300 transition-colors hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-emerald-200"
           >
             Live App <ExternalLink className="h-4 w-4" aria-hidden="true" />
           </a>
@@ -85,17 +69,17 @@ export default function ProjectCaseStudy({ project }) {
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300 transition-colors hover:border-emerald-400 hover:text-emerald-400"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-emerald-400 hover:text-emerald-300"
           >
             <GitHubMark className="h-4 w-4" />
             {project.id === "vyapar-dock" ? "Frontend Repo" : "GitHub Repo"}
           </a>
-          {project.docsUrl ? (
+          {project.backendDocsUrl ? (
             <a
-              href={project.docsUrl}
+              href={project.backendDocsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300 transition-colors hover:border-emerald-400 hover:text-emerald-400"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2 text-sm font-semibold text-slate-200 transition-colors hover:border-emerald-400 hover:text-emerald-300"
             >
               <FileText className="h-4 w-4" aria-hidden="true" />
               Backend API Docs
@@ -103,157 +87,155 @@ export default function ProjectCaseStudy({ project }) {
           ) : null}
         </div>
       </header>
-
-      {/* 2. Visual Proof Slot — Interactive Tabs (§2.2.2 / §2.3.2) */}
-      <div
-        role="tablist"
-        aria-label={`${project.title} visual proof`}
-        className="mt-8 flex gap-6 border-b border-slate-800"
-      >
-        {TABS.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            role="tab"
-            aria-selected={activeTab === tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            className={`-mb-px border-b-2 pb-3 font-mono text-xs transition-colors sm:text-sm ${
-              activeTab === tab.id
-                ? "border-accent-emerald text-accent-emerald"
-                : "border-transparent text-slate-500 hover:text-slate-300"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {activeTab === "architecture" ? (
-        /* Tab A — System Architecture Diagram (CSS flow) */
-        <div
-          role="tabpanel"
-          className="mt-6 flex flex-col items-stretch gap-3 md:flex-row md:items-center"
-        >
-          {project.architecture.map((node, i) => (
-            <div key={node.label} className="flex items-center gap-3 md:flex-1">
-              <div className="flex-1 rounded-xl border border-slate-700/80 bg-obsidian/60 p-4 text-center">
-                <p className="text-sm font-medium text-slate-100">
-                  {node.label}
-                </p>
-                {node.sub ? (
-                  <p className="mt-1 font-mono text-[10px] text-slate-500">
-                    {node.sub}
-                  </p>
-                ) : null}
-              </div>
-              {node.connector && i < project.architecture.length - 1 ? (
-                <span
+      {/* 2. Primary visual — single screenshot preview + key tech stack */}
+      <div className="mt-8 grid gap-6 lg:grid-cols-5">
+        <figure className="lg:col-span-3">
+          <div className="flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-dashed border-slate-700 bg-obsidian/60">
+            {project.screenshotPath && !imgError ? (
+              <img
+                src={project.screenshotPath}
+                alt={project.screenshotAlt ?? `${project.title} preview`}
+                onError={() => setImgError(true)}
+                className="h-full w-full object-cover"
+              />
+            ) : (
+              <div className="flex flex-col items-center gap-2 px-6 text-center">
+                <ImageOff
+                  className="h-6 w-6 text-slate-500"
                   aria-hidden="true"
-                  className="font-mono text-lg text-emerald-500/70"
-                >
-                  {node.connector}
-                </span>
-              ) : null}
-            </div>
-          ))}
-        </div>
-      ) : (
-        /* Tab B — Product Screenshots carousel (slots pending §5.2 assets) */
-        <div role="tabpanel" className="mt-6">
-          {hasScreenshots ? (
-            <figure className="relative">
-              <div className="flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-dashed border-slate-700 bg-obsidian/60">
-                {currentShot.src ? (
-                  <img
-                    src={currentShot.src}
-                    alt={currentShot.title}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex flex-col items-center gap-2 px-6 text-center">
-                    <ImageOff
-                      className="h-6 w-6 text-slate-600"
-                      aria-hidden="true"
-                    />
-                    <p className="font-mono text-xs text-slate-500">
-                      {currentShot.title}
-                    </p>
-                    <p className="font-mono text-[10px] text-slate-600">
-                      // screenshot pending — public/projects/ (ROADMAP §5.2)
-                    </p>
-                  </div>
-                )}
+                />
+                <p className="font-mono text-xs text-slate-300">
+                  {project.screenshotAlt}
+                </p>
+                <p className="font-mono text-[10px] text-slate-300">
+                  // preview pending — public/projects/
+                </p>
               </div>
-              <figcaption className="mt-3 flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={prevSlide}
-                  aria-label="Previous screenshot"
-                  className="rounded-full border border-slate-700 p-1.5 text-slate-400 transition-colors hover:border-emerald-400 hover:text-emerald-400"
-                >
-                  <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                </button>
-                <span className="font-mono text-[10px] text-slate-500">
-                  {(slide % screenshots.length) + 1} / {screenshots.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={nextSlide}
-                  aria-label="Next screenshot"
-                  className="rounded-full border border-slate-700 p-1.5 text-slate-400 transition-colors hover:border-emerald-400 hover:text-emerald-400"
-                >
-                  <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </figcaption>
-            </figure>
-          ) : (
-            <p className="font-mono text-xs text-slate-500">
-              // No screenshots configured for this project.
-            </p>
-          )}
-        </div>
-      )}
+            )}
+          </div>
+        </figure>
 
-      {/* 3. 4-Pillar Engineering Breakdown (§2.2.3 / §2.3.3) */}
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
-        {project.pillars.map((pillar) => (
-          <SpotlightCard
-            key={pillar.num}
-            lift
-            className="rounded-xl border border-slate-800 bg-obsidian/40 p-5"
+        <div className="lg:col-span-2">
+          <p className="font-mono text-[11px] font-semibold tracking-widest text-emerald-300 uppercase">
+            Key Tech Stack
+          </p>
+          <ul
+            className="mt-3 flex flex-wrap gap-2"
+            aria-label={`${project.title} tech stack`}
           >
-            <p className="font-mono text-sm font-medium text-accent-emerald/80">
-              {pillar.num} ·
-            </p>
-            <h4 className="mt-2 font-display text-base font-semibold text-slate-100">
-              {pillar.title}
-            </h4>
-            <p className="mt-2 text-sm leading-relaxed text-slate-400">
-              {pillar.text}
-            </p>
-          </SpotlightCard>
-        ))}
+            {project.techStack.map((tech) => (
+              <li
+                key={tech}
+                className="rounded bg-slate-800 px-2.5 py-1 font-mono text-[10px] text-slate-200"
+              >
+                {tech}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-
-      {/* 4. Verification & Stack Footer (§2.2.4 / §2.3.4) */}
-      <footer className="mt-8 border-t border-slate-800 pt-6">
-        {project.testGates ? (
-          <p className="font-mono text-xs text-slate-500">{project.testGates}</p>
-        ) : null}
-        <ul
-          className="mt-4 flex flex-wrap gap-2"
-          aria-label={`${project.title} stack`}
+      {/* 3. Collapsible technical details — closed by default */}
+      <div className="mt-8 border-t border-slate-800 pt-6">
+        <button
+          type="button"
+          aria-expanded={techOpen}
+          onClick={() => setTechOpen((open) => !open)}
+          className="inline-flex items-center gap-2 rounded-lg border border-slate-700 px-4 py-2 font-mono text-xs font-semibold text-slate-200 transition-colors hover:border-emerald-400 hover:text-emerald-300"
         >
-          {project.stackPills.map((pill) => (
-            <li
-              key={pill}
-              className="rounded bg-slate-800/60 px-2.5 py-1 font-mono text-[10px] text-slate-300"
-            >
-              {pill}
-            </li>
-          ))}
-        </ul>
-      </footer>
+          {techOpen ? "Hide technical details ▴" : "Technical details ▾"}
+        </button>
+
+        {techOpen ? (
+          <div className="mt-6 flex flex-col gap-8">
+            {/* 3a. System architecture flow */}
+            {project.architecture?.length ? (
+              <div>
+                <p className="font-mono text-[11px] font-semibold tracking-widest text-emerald-300 uppercase">
+                  System Architecture
+                </p>
+                <div className="mt-4 flex flex-col items-stretch gap-3 md:flex-row md:items-center">
+                  {project.architecture.map((node, i) => (
+                    <div
+                      key={node.label}
+                      className="flex items-center gap-3 md:flex-1"
+                    >
+                      <div className="flex-1 rounded-xl border border-slate-700/80 bg-obsidian/60 p-4 text-center">
+                        <p className="text-sm font-medium text-slate-100">
+                          {node.label}
+                        </p>
+                        {node.sub ? (
+                          <p className="mt-1 font-mono text-[10px] text-slate-300">
+                            {node.sub}
+                          </p>
+                        ) : null}
+                      </div>
+                      {node.connector &&
+                      i < project.architecture.length - 1 ? (
+                        <span
+                          aria-hidden="true"
+                          className="font-mono text-lg text-emerald-400"
+                        >
+                          {node.connector}
+                        </span>
+                      ) : null}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {/* 3b. 4-pillar engineering breakdown */}
+            {project.pillars?.length ? (
+              <div>
+                <p className="font-mono text-[11px] font-semibold tracking-widest text-emerald-300 uppercase">
+                  Engineering Breakdown
+                </p>
+                <div className="mt-4 grid gap-4 md:grid-cols-2">
+                  {project.pillars.map((pillar) => (
+                    <div
+                      key={pillar.num}
+                      className="rounded-xl border border-slate-800 bg-obsidian/40 p-5"
+                    >
+                      <p className="font-mono text-sm font-medium text-accent-emerald/80">
+                        {pillar.num} ·
+                      </p>
+                      <h4 className="mt-2 font-display text-base font-semibold text-slate-100">
+                        {pillar.title}
+                      </h4>
+                      <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                        {pillar.text}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {/* 3c. Engineering highlights & diagnostics */}
+            {project.highlights?.length ? (
+              <div>
+                <p className="font-mono text-[11px] font-semibold tracking-widest text-emerald-300 uppercase">
+                  Highlights & Diagnostics
+                </p>
+                <ul className="mt-4 flex flex-col gap-2.5">
+                  {project.highlights.map((point) => (
+                    <li
+                      key={point}
+                      className="flex items-start gap-2 text-sm leading-relaxed text-slate-200"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400/70"
+                      />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
     </SpotlightCard>
   );
 }

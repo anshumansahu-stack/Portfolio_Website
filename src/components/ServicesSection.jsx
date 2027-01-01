@@ -8,9 +8,9 @@ import SpotlightCard from "./SpotlightCard.jsx";
  * each card carrying a concrete proof point from the flagship READMEs.
  *
  * CTA: "Order on Fiverr →" links to portfolioData.personal.socials.fiverr.
- * While that URL is unset (ROADMAP §5.2 checklist), the CTA renders as a
- * disabled control pointing buyers to the email fallback instead — no URL
- * is ever invented.
+ * While that URL is unset, the CTA renders as a clean "Email me →" mailto
+ * action with the same bright styling — no URL is ever invented, and the
+ * Fiverr link takes over automatically once socials.fiverr is populated.
  */
 export default function ServicesSection() {
   const fiverrUrl = portfolioData.personal.socials.fiverr;
@@ -51,7 +51,7 @@ export default function ServicesSection() {
               </p>
             ) : null}
 
-            <p className="mt-3 text-sm leading-relaxed text-slate-400">
+            <p className="mt-3 text-sm leading-relaxed text-slate-300">
               {service.description}
             </p>
 
@@ -60,7 +60,7 @@ export default function ServicesSection() {
               {service.deliverables.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-2 text-sm text-slate-300"
+                  className="flex items-start gap-2 text-sm text-slate-200"
                 >
                   <BadgeCheck
                     className="mt-0.5 h-4 w-4 shrink-0 text-accent-emerald/70"
@@ -79,7 +79,7 @@ export default function ServicesSection() {
               {service.techTags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded bg-slate-800/60 px-2 py-0.5 font-mono text-[10px] text-slate-400"
+                  className="rounded bg-slate-800/60 px-2 py-0.5 font-mono text-[10px] text-slate-300"
                 >
                   {tag}
                 </li>
@@ -93,21 +93,19 @@ export default function ServicesSection() {
                   href={fiverrUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-accent-emerald transition-colors hover:text-emerald-300"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-300 transition-colors hover:text-emerald-200"
                 >
                   Order on Fiverr <ArrowRight className="h-4 w-4" />
                 </a>
               ) : (
-                /* TODO (ROADMAP §5.2): set socials.fiverr, then this becomes
-                   a live "Order on Fiverr →" link. */
+                /* Fiverr gig not live yet — clean "Email me" mailto CTA with
+                   the same bright styling. Upgrades automatically to the
+                   Fiverr link once socials.fiverr is populated. */
                 <a
                   href={`mailto:${email}?subject=Fiverr%20project%20inquiry`}
-                  className="inline-flex cursor-default items-center gap-1.5 text-sm font-medium text-slate-500"
-                  title="Fiverr link pending — email instead (ROADMAP §5.2)"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-300 transition-colors hover:text-emerald-200"
                 >
-                  Order on Fiverr{" "}
-                  <span className="font-mono text-[10px]">(email me)</span>
-                  <ArrowRight className="h-4 w-4" />
+                  Email me <ArrowRight className="h-4 w-4" />
                 </a>
               )}
             </div>

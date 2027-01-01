@@ -19,7 +19,7 @@ const NAV_TABS = [
   { label: "Projects", href: "#projects" },
   { label: "Services", href: "#services" },
   { label: "Experience & Stack", href: "#experience" },
-  { label: "Hire on Fiverr", href: "#hire", accent: true },
+  { label: "Hire Me", href: "#hire", accent: true },
 ];
 
 // Shared classes for the five circular action buttons (§1.3.3: 44px, ring style)
@@ -82,7 +82,7 @@ export default function Hero() {
         </h1>
 
         {/* 2. Role Strip (§1.3.2) */}
-        <p className="mt-6 font-mono text-xs text-[#94A3B8] sm:text-sm">
+        <p className="mt-6 font-mono text-xs text-slate-300 sm:text-sm">
           Full-Stack Engineer • AI Builder • Open Source Contributor
         </p>
 
@@ -130,8 +130,9 @@ export default function Hero() {
             <Mail className="h-5 w-5" />
           </a>
 
-          {/* TODO: socials.fiverr is empty in portfolioData — button disabled
-              until the Fiverr profile URL is added (ROADMAP §5.2 checklist). */}
+          {/* socials.fiverr empty → the Fiverr icon slot is omitted entirely;
+              the Email button above is the confident "Email me" action.
+              Populating socials.fiverr later auto-restores the Fiverr icon. */}
           {socials.fiverr ? (
             <a
               href={socials.fiverr}
@@ -143,17 +144,7 @@ export default function Hero() {
             >
               <Store className="h-5 w-5" />
             </a>
-          ) : (
-            <button
-              type="button"
-              disabled
-              aria-label="Fiverr profile — link not set yet"
-              title="Fiverr (link pending — see ROADMAP §5.2)"
-              className={`${ACTION_BTN} cursor-not-allowed opacity-40 hover:border-slate-600/80 hover:text-slate-300`}
-            >
-              <Store className="h-5 w-5" />
-            </button>
-          )}
+          ) : null}
         </div>
       </div>
 
